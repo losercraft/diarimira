@@ -1,0 +1,13 @@
+// One config drives public pages AND admin CRUD. Add a field here + a column in SQL = done.
+const T='text',A='area',D='date',N='number',I='image',M='images',B='bool',S=(...o)=>o;
+export const SECTIONS={
+diary:{label:'My Diary',icon:'📖',cols:[['title','Title',T],['entry_date','Date',D],['mood','Mood',S('😊 Happy','🥰 Loved','😌 Calm','😢 Sad','😤 Stressed','😴 Tired')],['content','Write here…',A],['images','Photos',M]],sub:'entry_date',tag:'mood',body:'content'},
+wishlist:{label:'Wishlist',icon:'🎀',cols:[['title','Product',T],['price','Price (IDR)',N],['priority','Priority',S('Low','Medium','High')],['category','Category',T],['description','Description',A],['purchased','Purchased?',B],['image_url','Image',I]],sub:'price',money:1,tag:'priority',body:'description',done:'purchased'},
+places:{label:'Places I Wanna Go',icon:'🗺️',cols:[['title','Destination',T],['location','Location',T],['status','Status',S('Dreaming','Planned','Visited')],['budget','Budget (IDR)',N],['reason','Why I want to go',A],['maps_url','Google Maps link',T],['image_url','Photo',I]],sub:'location',tag:'status',body:'reason'},
+memories:{label:'Memories',icon:'📸',cols:[['title','Title',T],['memory_date','Date',D],['category','Category',T],['caption','Caption',A],['image_url','Photo',I]],sub:'memory_date',tag:'category',body:'caption',polaroid:1},
+bucket:{label:'Bucket List',icon:'✨',cols:[['title','Goal',T],['category','Category',T],['target_date','Target date',D],['done','Completed?',B]],sub:'target_date',tag:'category',done:'done'},
+growth:{label:'Self Growth',icon:'🌷',cols:[['title','Title',T],['kind','Type',S('Reflection','Monthly goal','Habit','Achievement','Lesson')],['month','Month (e.g. 2026-12)',T],['content','Notes',A]],sub:'month',tag:'kind',body:'content'},
+media:{label:'Books & Movies',icon:'🎬',cols:[['title','Title',T],['kind','Type',S('Book','Movie','Series')],['genre','Genre',T],['rating','Rating (1-5)',N],['status','Status',S('Want to Read','Reading','Completed','Want to Watch','Watching')],['review','Review',A],['image_url','Cover',I]],sub:'genre',tag:'status',body:'review',stars:1},
+finance:{label:'Little Finance',icon:'💰',cols:[['title','Description',T],['kind','Type',S('Income','Expense','Saving')],['amount','Amount (IDR)',N],['tx_date','Date',D],['category','Category',T]],sub:'tx_date',tag:'kind',money:'amount'},
+savings:{label:'Savings Goals',icon:'🐷',cols:[['title','Goal',T],['target','Target (IDR)',N],['saved','Saved so far (IDR)',N]],sub:'target',money:1},
+letters:{label:'Letters to Myself',icon:'💌',cols:[['title','Title',T],['open_date','Open on',D],['content','Dear future me…',A]],sub:'open_date',body:'content',letter:1,draft:1}};
