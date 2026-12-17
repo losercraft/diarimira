@@ -98,6 +98,7 @@ function Manage(){const {key}=useParams(),s=SECTIONS[key],{say,confirm}=useUi(),
  const findDraft=()=>{try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('draft:'+key+':'))return JSON.parse(localStorage.getItem(k))}}catch{}return null};
  const clr=e=>{try{localStorage.removeItem(dk(e))}catch{}setDr(null)};
  useEffect(()=>{setDr(findDraft())},[key]);
+ useEffect(()=>{document.body.classList.toggle('modal-open',!!ed);return()=>document.body.classList.remove('modal-open')},[ed]);
  useEffect(()=>{if(!has(ed))return;const t=setTimeout(()=>{try{localStorage.setItem(dk(ed),JSON.stringify(ed))}catch{}},400);return()=>clearTimeout(t)},[ed]);
  if(!s)return <Navigate to="/admin/dashboard"/>;
  const blank={published:!s.draft};

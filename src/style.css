@@ -47,3 +47,4 @@ input,textarea,select{width:100%;padding:9px 12px;border:1px solid var(--dusty);
 
 .modal{display:flex;justify-content:center;align-items:flex-start;padding:16px 16px 40px;z-index:50}.modal>*{margin:auto}.box{max-height:none}
 @media(max-width:700px){.nav nav{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px}.nav a{white-space:nowrap}.modal{padding:12px 10px 40px}}
+@media(max-width:700px){.nav{position:static;padding:8px 12px}.nav .logo{font-size:2rem}body.modal-open .nav{display:none}}
